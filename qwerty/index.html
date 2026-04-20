@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вьетнам</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(180deg, 
+                #ff7e5f 0%,
+                #feb47b 15%,
+                #ffcc80 30%,
+                #ffe5b4 45%,
+                #87ceeb 60%,
+                #4a90a4 75%,
+                #2d6a7a 90%,
+                #1a4a5e 100%);
+            font-family: 'Comfortaa', cursive;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Солнце */
+        .sun {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 140px;
+            background: radial-gradient(circle at 30% 30%, #fff9c4 0%, #ffeb3b 30%, #ff9800 70%, #ff5722 100%);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 100px rgba(255, 235, 59, 0.9),
+                0 0 200px rgba(255, 152, 0, 0.6),
+                0 0 300px rgba(255, 87, 34, 0.4);
+            animation: sunPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes sunPulse {
+            0%, 100% { 
+                box-shadow: 0 0 100px rgba(255, 235, 59, 0.9), 0 0 200px rgba(255, 152, 0, 0.6), 0 0 300px rgba(255, 87, 34, 0.4);
+                transform: translateX(-50%) scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 120px rgba(255, 235, 59, 1), 0 0 220px rgba(255, 152, 0, 0.7), 0 0 350px rgba(255, 87, 34, 0.5);
+                transform: translateX(-50%) scale(1.05);
+            }
+        }
+
+        /* Облака */
+        .clouds {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            pointer-events: none;
+        }
+
+        .cloud {
+            position: absolute;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 220, 180, 0.7) 100%);
+            border-radius: 50px;
+            animation: cloudFloat linear infinite;
+        }
+
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .cloud-1 {
+            width: 180px;
+            height: 55px;
+            top: 12%;
+            left: -180px;
+            animation-duration: 40s;
+        }
+        .cloud-1::before { width: 80px; height: 80px; top: -40px; left: 35px; }
+        .cloud-1::after { width: 100px; height: 70px; top: -30px; left: 70px; }
+
+        .cloud-2 {
+            width: 140px;
+            height: 45px;
+            top: 22%;
+            left: -140px;
+            animation-duration: 50s;
+            animation-delay: 12s;
+        }
+        .cloud-2::before { width: 60px; height: 60px; top: -30px; left: 25px; }
+        .cloud-2::after { width: 80px; height: 50px; top: -22px; left: 55px; }
+
+        .cloud-3 {
+            width: 200px;
+            height: 60px;
+            top: 8%;
+            left: -200px;
+            animation-duration: 55s;
+            animation-delay: 25s;
+        }
+        .cloud-3::before { width: 90px; height: 90px; top: -45px; left: 45px; }
+        .cloud-3::after { width: 110px; height: 75px; top: -35px; left: 90px; }
+
+        @keyframes cloudFloat {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 350px)); }
+        }
+
+        /* Песчаный пляж */
+        .beach {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 35%;
+            background: linear-gradient(180deg, 
+                #f4d03f 0%, 
+                #e6c36a 15%,
+                #d4a853 35%,
+                #c9983d 55%,
+                #b8862d 75%,
+                #a67320 100%);
+        }
+
+        /* Вода океана */
+        .ocean {
+            position: absolute;
+            bottom: 25%;
+            left: 0;
+            width: 100%;
+            height: 20%;
+            background: linear-gradient(180deg, 
+                rgba(100, 181, 246, 0.7) 0%,
+                rgba(30, 136, 229, 0.8) 30%,
+                rgba(21, 101, 192, 0.9) 60%,
+                rgba(13, 71, 161, 1) 100%);
+        }
+
+        /* Волны на воде */
+        .waves-container {
+            position: absolute;
+            bottom: 20%;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            overflow: hidden;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: -50%;
+            width: 200%;
+            height: 100%;
+        }
+
+        .wave svg {
+            position: absolute;
+            bottom: 0;
+            width: 50%;
+            height: 100px;
+            animation: waveMove 7s linear infinite;
+        }
+
+        .wave:nth-child(1) svg { 
+            fill: rgba(144, 202, 249, 0.85);
+            animation-duration: 6s;
+        }
+        .wave:nth-child(2) svg { 
+            fill: rgba(100, 181, 246, 0.65);
+            animation-duration: 8s;
+            animation-direction: reverse;
+        }
+
+        @keyframes waveMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50%); }
+        }
+
+        /* Пена на волнах */
+        .foam {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 35px;
+            background: linear-gradient(to top, rgba(255, 255, 255, 0.9), transparent);
+            animation: foamPulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes foamPulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* Отражение солнца на воде */
+        .sun-reflection {
+            position: absolute;
+            top: 43%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 250px;
+            height: 350px;
+            background: linear-gradient(180deg, 
+                rgba(255, 235, 59, 0.5) 0%, 
+                rgba(255, 183, 77, 0.25) 40%, 
+                transparent 100%);
+            filter: blur(25px);
+            animation: reflectionShimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes reflectionShimmer {
+            0%, 100% { opacity: 0.6; transform: translateX(-50%) scaleX(1); }
+            50% { opacity: 1; transform: translateX(-50%) scaleX(1.15); }
+        }
+
+        /* Пальмы */
+        .palm {
+            position: absolute;
+            bottom: 32%;
+            z-index: 5;
+        }
+
+        .palm-left { left: -40px; }
+        .palm-right { right: -40px; transform: scaleX(-1); }
+
+        .palm-trunk {
+            width: 20px;
+            height: 200px;
+            background: linear-gradient(90deg, #4a3728 0%, #8b6914 25%, #6d4c1a 75%, #3e2723 100%);
+            border-radius: 10px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .palm-trunk::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 18px,
+                rgba(0,0,0,0.12) 18px,
+                rgba(0,0,0,0.12) 22px
+            );
+            border-radius: 10px;
+        }
+
+        .palm-leaves-container {
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .palm-leaf {
+            position: absolute;
+            width: 170px;
+            height: 35px;
+            background: linear-gradient(90deg, #1b5e20 0%, #2e7d32 50%, #1b5e20 100%);
+            border-radius: 0 90% 90% 0;
+            transform-origin: left center;
+        }
+
+        .palm-left .palm-leaf:nth-child(1) { transform: rotate(-8deg); }
+        .palm-left .palm-leaf:nth-child(2) { transform: rotate(-28deg); top: -22px; width: 145px; }
+        .palm-left .palm-leaf:nth-child(3) { transform: rotate(-48deg); top: -40px; width: 120px; }
+        .palm-left .palm-leaf:nth-child(4) { transform: rotate(-68deg); top: -52px; width: 105px; }
+        .palm-left .palm-leaf:nth-child(5) { transform: rotate(-88deg); top: -55px; width: 95px; }
+        .palm-left .palm-leaf:nth-child(6) { transform: rotate(6deg); top: 5px; width: 155px; }
+
+        .palm-right .palm-leaf:nth-child(1) { transform: rotate(-8deg); }
+        .palm-right .palm-leaf:nth-child(2) { transform: rotate(-28deg); top: -22px; width: 145px; }
+        .palm-right .palm-leaf:nth-child(3) { transform: rotate(-48deg); top: -40px; width: 120px; }
+        .palm-right .palm-leaf:nth-child(4) { transform: rotate(-68deg); top: -52px; width: 105px; }
+        .palm-right .palm-leaf:nth-child(5) { transform: rotate(-88deg); top: -55px; width: 95px; }
+        .palm-right .palm-leaf:nth-child(6) { transform: rotate(6deg); top: 5px; width: 155px; }
+
+        /* Кокосы */
+        .coconut {
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 26px;
+            background: radial-gradient(circle at 30% 30%, #8d6e63 0%, #5d4037 100%);
+            border-radius: 50%;
+        }
+
+        .coconut:nth-child(2) { left: 28%; }
+        .coconut:nth-child(3) { left: 72%; }
+
+        /* Птицы */
+        .birds {
+            position: absolute;
+            top: 32%;
+            left: 0;
+            width: 100%;
+            pointer-events: none;
+        }
+
+        .bird {
+            position: absolute;
+            font-size: 18px;
+            color: #5d4037;
+            opacity: 0.65;
+            animation: birdFly 18s linear infinite;
+        }
+
+        .bird:nth-child(1) { left: -50px; animation-delay: 0s; top: 0; }
+        .bird:nth-child(2) { left: -50px; animation-delay: 4s; top: 22px; }
+        .bird:nth-child(3) { left: -50px; animation-delay: 8s; top: 12px; }
+
+        @keyframes birdFly {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 100px)); }
+        }
+
+        /* Основной контент */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* Флаг Вьетнама */
+        .vietnam-flag {
+            width: 130px;
+            height: 87px;
+            margin-bottom: 35px;
+            position: relative;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 12px 50px rgba(0, 0, 0, 0.35);
+        }
+
+        .flag-red {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #da251d 0%, #c62828 100%);
+            position: relative;
+        }
+
+        .flag-star {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0;
+            height: 0;
+            border-left: 24px solid transparent;
+            border-right: 24px solid transparent;
+            border-bottom: 42px solid #ffff00;
+        }
+
+        .flag-star::before {
+            content: '';
+            position: absolute;
+            top: 14px;
+            left: -14px;
+            width: 0;
+            height: 0;
+            border-left: 14px solid transparent;
+            border-right: 14px solid transparent;
+            border-bottom: 24px solid #ffff00;
+            transform: rotate(36deg);
+        }
+
+        .flag-star::after {
+            content: '';
+            position: absolute;
+            top: 14px;
+            left: -14px;
+            width: 0;
+            height: 0;
+            border-left: 14px solid transparent;
+            border-right: 14px solid transparent;
+            border-bottom: 24px solid #ffff00;
+            transform: rotate(-36deg);
+        }
+
+        /* Вопрос */
+        .question {
+            font-family: 'Comfortaa', cursive;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 
+                0 0 25px rgba(255, 87, 34, 0.8),
+                0 0 50px rgba(255, 152, 0, 0.6),
+                4px 4px 8px rgba(0, 0, 0, 0.45);
+            margin-bottom: 60px;
+            letter-spacing: 4px;
+            text-align: center;
+            animation: questionGlow 3.5s ease-in-out infinite;
+        }
+
+        @keyframes questionGlow {
+            0%, 100% { 
+                text-shadow: 0 0 25px rgba(255, 87, 34, 0.8), 0 0 50px rgba(255, 152, 0, 0.6), 4px 4px 8px rgba(0, 0, 0, 0.45);
+                transform: scale(1);
+            }
+            50% { 
+                text-shadow: 0 0 35px rgba(255, 87, 34, 1), 0 0 70px rgba(255, 152, 0, 0.8), 4px 4px 8px rgba(0, 0, 0, 0.45);
+                transform: scale(1.03);
+            }
+        }
+
+        /* Контейнер для кнопок */
+        .buttons-area {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            height: 120px;
+        }
+
+        .btn {
+            padding: 20px 55px;
+            font-size: 1.5rem;
+            font-family: 'Comfortaa', cursive;
+            font-weight: 700;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 3px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #4caf50 0%, #66bb6a 50%, #4caf50 100%);
+            color: white;
+            box-shadow: 
+                0 10px 30px rgba(76, 175, 80, 0.55),
+                inset 0 3px 0 rgba(255, 255, 255, 0.35);
+            position: absolute;
+            left: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 
+                0 14px 40px rgba(76, 175, 80, 0.75),
+                inset 0 3px 0 rgba(255, 255, 255, 0.45);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #ef5350 0%, #f44336 50%, #e53935 100%);
+            color: white;
+            box-shadow: 
+                0 10px 30px rgba(244, 67, 54, 0.55),
+                inset 0 3px 0 rgba(255, 255, 255, 0.35);
+            position: absolute;
+            right: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+
+        .btn-no:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 
+                0 14px 40px rgba(244, 67, 54, 0.75),
+                inset 0 3px 0 rgba(255, 255, 255, 0.45);
+        }
+
+        .btn-no.jumping {
+            animation: jump 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes jump {
+            0% { transform: translateY(-50%) scale(1) rotate(0deg); }
+            25% { transform: translateY(-50%) scale(1.25) rotate(12deg); }
+            50% { transform: translateY(-50%) scale(0.9) rotate(-12deg); }
+            75% { transform: translateY(-50%) scale(1.15) rotate(6deg); }
+            100% { transform: translateY(-50%) scale(1) rotate(0deg); }
+        }
+
+        /* Сообщение успеха */
+        .success-message {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .success-content {
+            background: linear-gradient(135deg, #ffd54f 0%, #ffb300 50%, #ff8f00 100%);
+            padding: 70px 120px;
+            border-radius: 35px;
+            text-align: center;
+            animation: successPop 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 
+                0 25px 70px rgba(0, 0, 0, 0.45),
+                inset 0 5px 0 rgba(255, 255, 255, 0.45);
+        }
+
+        .success-text {
+            font-family: 'Comfortaa', cursive;
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: #3e2723;
+            text-shadow: 3px 3px 0 rgba(255, 255, 255, 0.4);
+        }
+
+        .success-emoji {
+            font-size: 3.5rem;
+            margin-top: 25px;
+            animation: bounce 1.2s ease-in-out infinite;
+        }
+
+        @keyframes successPop {
+            0% { transform: scale(0) rotate(-12deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 700px) {
+            .question {
+                font-size: 2rem;
+                letter-spacing: 2px;
+            }
+            
+            .btn {
+                padding: 16px 40px;
+                font-size: 1.2rem;
+            }
+            
+            .vietnam-flag {
+                width: 100px;
+                height: 67px;
+            }
+            
+            .palm {
+                transform: scale(0.55);
+            }
+            
+            .btn-yes {
+                left: 20px;
+            }
+            
+            .btn-no {
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Солнце -->
+    <div class="sun"></div>
+
+    <!-- Облака -->
+    <div class="clouds">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+    </div>
+
+    <!-- Птицы -->
+    <div class="birds">
+        <div class="bird">~</div>
+        <div class="bird">~</div>
+        <div class="bird">~</div>
+    </div>
+
+    <!-- Отражение солнца -->
+    <div class="sun-reflection"></div>
+
+    <!-- Океан -->
+    <div class="ocean"></div>
+
+    <!-- Волны -->
+    <div class="waves-container">
+        <div class="wave"><svg viewBox="0 0 1440 100"><path d="M0,50L48,55C96,60,192,70,288,65C384,60,480,40,576,35C672,30,768,40,864,45C960,50,1056,50,1152,45C1248,40,1344,30,1392,25L1440,20L1440,100L1392,100C1344,100,1248,100,1152,100C1056,100,960,100,864,100C768,100,672,100,576,100C480,100,384,100,288,100C192,100,96,100,48,100L0,100Z"/></svg></div>
+        <div class="wave"><svg viewBox="0 0 1440 100"><path d="M0,40L48,45C96,50,192,60,288,55C384,50,480,30,576,25C672,20,768,30,864,35C960,40,1056,40,1152,35C1248,30,1344,20,1392,15L1440,10L1440,100L1392,100C1344,100,1248,100,1152,100C1056,100,960,100,864,100C768,100,672,100,576,100C480,100,384,100,288,100C192,100,96,100,48,100L0,100Z"/></svg></div>
+    </div>
+
+    <!-- Пена -->
+    <div class="foam"></div>
+
+    <!-- Пляж -->
+    <div class="beach"></div>
+
+    <!-- Пальмы -->
+    <div class="palm palm-left">
+        <div class="palm-leaves-container">
+            <div class="palm-leaf"></div>
+            <div class="palm-leaf"></div>
+            <div class="palm-leaf"></div>
+            <div class="palm-leaf"></div>
+            <div class="palm-leaf"></div>
+            <div class="palm-leaf"></div>
+            <div class="coconut"></div>
+            <div class="coconut"></div>
+        </div>
+        <div class="palm-trunk"></div>
+    </div>
+
+    <div class="palm palm-right">
+        <div class="palm-leaves-container">
+            <div class="palm-leaf"></div>
+            <div class="palm-leaf"></div>
+            <div class="palm-leaf"></div>
+            <div class="palm-leaf"></div>
+            <div class="palm-leaf"></div>
+            <div class="palm-leaf"></div>
+            <div class="coconut"></div>
+            <div class="coconut"></div>
+        </div>
+        <div class="palm-trunk"></div>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="main-container">
+        <div class="vietnam-flag">
+            <div class="flag-red">
+                <div class="flag-star"></div>
+            </div>
+        </div>
+        <h1 class="question">Поедешь во Вьетнам?</h1>
+        <div class="buttons-area">
+            <button class="btn btn-yes" onclick="showSuccess()">ДА</button>
+            <button class="btn btn-no" id="btnNo">НЕТ</button>
+        </div>
+    </div>
+
+    <!-- Сообщение успеха -->
+    <div class="success-message" id="successMessage">
+        <div class="success-content">
+            <div class="success-text">МОЛОДЕЦ!</div>
+            <div class="success-emoji">🌴 ✈️ 🇻🇳</div>
+        </div>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btnNo');
+        const buttonsArea = document.querySelector('.buttons-area');
+
+        function jumpAndMove() {
+            // Добавляем анимацию прыжка
+            btnNo.classList.add('jumping');
+            
+            setTimeout(() => {
+                btnNo.classList.remove('jumping');
+            }, 400);
+
+            // Перемещаем кнопку в пределах области кнопок
+            const areaWidth = buttonsArea.offsetWidth;
+            const areaHeight = buttonsArea.offsetHeight;
+            const btnWidth = btnNo.offsetWidth;
+            const btnHeight = btnNo.offsetHeight;
+
+            // Случайная позиция в пределах области
+            const maxX = areaWidth - btnWidth - 20;
+            const maxY = areaHeight - btnHeight - 10;
+            
+            const randomX = Math.random() * maxX + 10;
+            const randomY = Math.random() * maxY + 5;
+
+            btnNo.style.transition = 'all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.right = 'auto';
+            btnNo.style.top = '50%';
+            btnNo.style.transform = 'translateY(-50%)';
+        }
+
+        btnNo.addEventListener('click', jumpAndMove);
+        btnNo.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            jumpAndMove();
+        });
+
+        function showSuccess() {
+            document.getElementById('successMessage').style.display = 'flex';
+        }
+
+        document.getElementById('successMessage').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

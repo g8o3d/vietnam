@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обучающая Игра для Детей</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Учимся Играя! 🎮</h1>
+            <div class="score-board">
+                <span>Очки: <span id="score">0</span></span>
+                <span>Правильных: <span id="correct">0</span></span>
+            </div>
+        </header>
+
+        <div class="game-menu" id="gameMenu">
+            <h2>Выбери режим обучения:</h2>
+            <div class="mode-buttons">
+                <button class="mode-btn" onclick="startGame('math')">
+                    <span class="icon">➕➖</span>
+                    <span>Математика</span>
+                    <p>Решай примеры и учись считать</p>
+                </button>
+                <button class="mode-btn" onclick="startGame('reading')">
+                    <span class="icon">📚</span>
+                    <span>Чтение</span>
+                    <p>Найди правильную букву и слово</p>
+                </button>
+                <button class="mode-btn" onclick="startGame('colors')">
+                    <span class="icon">🎨</span>
+                    <span>Цвета</span>
+                    <p>Изучай цвета и формы</p>
+                </button>
+                <button class="mode-btn" onclick="startGame('animals')">
+                    <span class="icon">🐶</span>
+                    <span>Животные</span>
+                    <p>Узнай названия животных</p>
+                </button>
+                <button class="mode-btn" onclick="startGame('animated')">
+                    <span class="icon">🎬</span>
+                    <span>Анимации</span>
+                    <p>Смотри весёлые картинки</p>
+                </button>
+            </div>
+        </div>
+
+        <div class="game-area" id="gameArea" style="display: none;">
+            <div class="game-header">
+                <button class="back-btn" onclick="backToMenu()">⬅ Назад</button>
+                <h2 id="gameTitle"></h2>
+                <div class="timer">Время: <span id="timer">0</span>с</div>
+            </div>
+
+            <div class="question-area">
+                <div id="questionText" class="question"></div>
+                <div id="questionImageContainer" class="question-image-container">
+                    <img id="questionImage" class="question-image" style="display: none;" />
+                </div>
+            </div>
+
+            <div class="answers-area" id="answersArea"></div>
+
+            <div class="feedback" id="feedback"></div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text">Вопрос <span id="currentQuestion">1</span> из <span id="totalQuestions">10</span></p>
+        </div>
+
+        <div class="result-screen" id="resultScreen" style="display: none;">
+            <h2>🎉 Молодец! 🎉</h2>
+            <div class="result-stats">
+                <p class="big-score">Твой результат: <span id="finalScore">0</span> очков!</p>
+                <p>Правильных ответов: <span id="finalCorrect">0</span> из <span id="finalTotal">10</span></p>
+                <p>Время: <span id="finalTime">0</span> секунд</p>
+            </div>
+            <div class="result-message" id="resultMessage"></div>
+            <div class="result-buttons">
+                <button class="btn-primary" onclick="restartGame()">Играть ещё раз</button>
+                <button class="btn-secondary" onclick="backToMenu()">Выбрать другой режим</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="particles" id="particles"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
